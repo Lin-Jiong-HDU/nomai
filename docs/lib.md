@@ -119,6 +119,7 @@ See `crates/daemon/examples/` for complete working examples:
 
 - `rag.rs` — Naive RAG via lib API
 - `custom_rpc.rs` — Register a custom `stats` RPC
+- `task_rpc.rs` — Serve an optional task list over JSON-RPC and MCP
 - `import_markdown.rs` — Batch import with $ref + chunking
 - `graph_rag.rs` — GraphRAG via search + link.neighbors + LLM
 - `events_sync.rs` — Incremental sync via events.list + cursor
@@ -202,6 +203,27 @@ See `crates/daemon/examples/custom_rpc.rs` for a complete working example that:
 - Verifies it appears in MCP `tools/list`
 
 Run: `cargo run --example custom_rpc`
+
+### Task RPC example
+
+Run the [task RPC example](../crates/daemon/examples/task_rpc.rs) with a Nomai config that points to the knowledge base you want to use. The example registers `task.*` in its own stdio server. Relaunch the example to reload its custom handlers after `system.restart`.
+
+```bash
+cargo run -p nomai-daemon --example task_rpc -- --config /path/to/config.toml
+```
+
+| Method | Params | Behavior |
+| --- | --- | --- |
+| `task.create` | `text`, optional `due`, `entry_id` | Records an open task and returns it with its ID. |
+| `task.get` | `id` | Returns the task. |
+| `task.list` | Optional `status`, `entry_id` | Returns `{items, total}`. Supply an entry ID to find related tasks. |
+| `task.update` | `id`, optional `text`, `status`, `due`, `entry_id` | Updates the supplied fields. Send `null` to clear the date or association. |
+
+`status` is `open` or `done`, and `due` is a `YYYY-MM-DD` date. Each task can reference one existing entry by ULID. The example creates a `type:task-list` entry on the first write and saves each task as a note block. It stores the task ID and related entry ID in block attributes, which survive reindexing.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"task.create","params":{"text":"Send the updated benchmark table","due":"2026-12-04"}}
+```
 
 ### Batch composition
 
