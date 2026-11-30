@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.8] - 2026-11-30
+
+### Added
+
+- **Task RPC example.** The opt-in `task_rpc` stdio server exposes `task.create`,
+  `task.get`, `task.list`, and `task.update` over JSON-RPC and MCP. It stores
+  tasks in a Nomai entry and lets callers associate each task with an existing
+  entry and filter the list by that association or status.
+
 ## [0.4.7] - 2026-09-29
 
 ### Added
@@ -489,7 +498,8 @@ empty `.nomai` files. To regenerate from current state:
 - No built-in sync (the `events` primitive is the substrate; build on top).
 - No CLI subcommands — every operation is an RPC over stdio.
 
-[Unreleased]: https://github.com/Lin-Jiong-HDU/nomai/compare/v0.4.7...HEAD
+[Unreleased]: https://github.com/Lin-Jiong-HDU/nomai/compare/v0.4.8...HEAD
+[0.4.8]: https://github.com/Lin-Jiong-HDU/nomai/compare/v0.4.7...v0.4.8
 [0.4.7]: https://github.com/Lin-Jiong-HDU/nomai/compare/v0.4.6...v0.4.7
 [0.4.6]: https://github.com/Lin-Jiong-HDU/nomai/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/Lin-Jiong-HDU/nomai/compare/v0.4.4...v0.4.5
